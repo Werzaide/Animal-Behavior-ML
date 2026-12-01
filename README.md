@@ -133,4 +133,4 @@ Tests cover CSV parsing, label selection, exports, invalid inputs, time disconti
 
 ## Status and rights
 
-Experimental research prototype; not validated for veterinary or production monitoring. No complete original recordings, historical trained models, logs, internal Git history or credentials are distributed. A limited, de-identified sample derived from a pilot recording is included for demonstration. No distribution license has been assigned; third-party rights must be respected. See [migration notes](docs/migration.md) for details.
+Experimental research prototype; not validated for veterinary or production monitoring. No complete original recordings, historical trained models, logs, internal Git history or credentials are distributed. A limited, de-identified sample derived from a pilot recording is included for demonstration. No distribution license has been assigned; third-party rights must be respected.
