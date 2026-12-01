@@ -24,3 +24,4 @@ data/*
 !data/README.md
 artifacts/*
 !artifacts/README.md
+!data/sample_recording.csv

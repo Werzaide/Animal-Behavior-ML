@@ -15,46 +15,57 @@ Machine learning application for classifying cattle behavior from accelerometer 
 
 **Stack:** Python · NumPy · scikit-learn · TensorFlow/Keras · Matplotlib · PyQt5 · pytest
 
-## Getting started
+## Run the application (Windows)
 
-Python 3.11 (64-bit) is recommended. The core supports Python 3.10–3.12; TensorFlow availability depends on your platform.
+Install [Python 3.11](https://www.python.org/downloads/) (64-bit) and Git. In PowerShell:
+
+```powershell
+git clone https://github.com/Werzaide/Animal-Behavior-ML.git
+cd Animal-Behavior-ML
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[gui]"
+.\.venv\Scripts\python.exe -m appwiseware gui
+```
+
+You can also download the repository as a ZIP from **Code → Download ZIP**, extract it and open PowerShell in the extracted folder (skip the clone and cd commands). The virtual environment commands do not require activation.
+
+### Try the included sample
+
+1. Click **Abrir CSV…** and select `data/sample_recording.csv`.
+2. Leave the window duration at 2 seconds and sample rate at 20 Hz.
+3. Select **forest** under Modelo and **chronological** under Divisão.
+4. Click **Treinar janelas selecionadas…** and select the `artifacts` folder for results.
+
+The CSV contains 400 samples from one original pilot recording (80 contiguous samples per class). Only acceleration, labels and relative timing are retained; names, metadata and absolute dates are omitted, and separate segments are spaced apart. It is suitable for a smoke test, not a meaningful evaluation of model performance.
+
+### Linux / macOS
 
 ```bash
 git clone https://github.com/Werzaide/Animal-Behavior-ML.git
 cd Animal-Behavior-ML
-python -m venv .venv
-```
-
-Activate the environment (`source .venv/bin/activate` on Linux/macOS, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell), then install:
-
-```bash
-python -m pip install -e ".[gui,ml,dev]"
-```
-
-For the CLI and Random Forest only, install `python -m pip install -e ".[dev]"`.
-
-## Quick demo
-
-No original internship data is included. Generate synthetic recordings:
-
-```bash
-python examples/generate_demo.py
-python -m appwiseware inspect data/demo/demo_1.csv
-python -m appwiseware train data/demo/demo_1.csv data/demo/demo_2.csv data/demo/demo_3.csv --backend forest
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[gui]"
 python -m appwiseware gui
 ```
 
-The desktop interface allows you to load recordings, set the window duration and sampling rate, inspect and deselect windows, choose a model and train without blocking the GUI. Interface labels are currently in Portuguese.
+### Command-line quick demo
 
-Other CLI commands:
+In the activated virtual environment (on Windows replace `python` with `.\.venv\Scripts\python.exe`):
 
 ```bash
-python -m appwiseware split data/demo/demo_1.csv --output data/split
-python -m appwiseware train data/demo/demo_1.csv --split chronological --backend forest
-python -m appwiseware train --help
+python -m appwiseware inspect data/sample_recording.csv
+python -m appwiseware train data/sample_recording.csv --backend forest --split chronological
 ```
 
-Select `--backend keras` for neural-network training (requires the `ml` extra). Run `tensorboard --logdir artifacts` to inspect Keras training logs.
+Generate three independent synthetic recordings to demonstrate the recording-level split:
+
+```bash
+python examples/generate_demo.py
+python -m appwiseware train data/demo/demo_1.csv data/demo/demo_2.csv data/demo/demo_3.csv --backend forest
+```
+
+For Keras neural-network training, install the optional extra with `python -m pip install -e ".[gui,ml]"`, then select `keras` in the GUI or use `--backend keras` in the CLI. For tests, install `python -m pip install -e ".[dev]"`. TensorFlow availability depends on your platform. Interface labels are currently in Portuguese.
 
 ## Data and methodology
 
@@ -122,4 +133,4 @@ Tests cover CSV parsing, label selection, exports, invalid inputs, time disconti
 
 ## Status and rights
 
-Experimental research prototype; not validated for veterinary or production monitoring. No original recordings, historical trained models, logs, internal Git history or credentials are distributed. No distribution license has been assigned; third-party rights must be respected. See [migration notes](docs/migration.md) for details.
+Experimental research prototype; not validated for veterinary or production monitoring. No complete original recordings, historical trained models, logs, internal Git history or credentials are distributed. A limited, de-identified sample derived from a pilot recording is included for demonstration. No distribution license has been assigned; third-party rights must be respected. See [migration notes](docs/migration.md) for details.
